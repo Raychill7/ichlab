@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>清风入袖 · 荣昌折扇</title>
+    <meta
+      name="description"
+      content="以新中式水墨风呈现重庆荣昌折扇的非遗文化与匠心工艺。"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              paper: "#F7F6F2",
+              paperSoft: "#F0EFE9",
+              ink: "#2A2A2A",
+              inkSoft: "#333333",
+              seal: "#9D2933",
+              celadon: "#5C7A99",
+              verdigris: "#5B897A"
+            },
+            fontFamily: {
+              serifCN: ["Noto Serif SC", "Songti SC", "STSong", "serif"],
+              sansCN: ["Noto Sans SC", "PingFang SC", "Microsoft YaHei", "sans-serif"]
+            },
+            letterSpacing: {
+              brush: "0.12em"
+            }
+          }
+        }
+      };
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --paper: #f7f6f2;
+        --paper-soft: #f0efe9;
+        --ink: #2a2a2a;
+        --ink-soft: #333333;
+        --seal: #9d2933;
+        --celadon: #5c7a99;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(180deg, var(--paper) 0%, var(--paper-soft) 100%);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+      }
+
+      body::before,
+      body::after {
+        content: "";
+        position: fixed;
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.55;
+      }
+
+      body::before {
+        width: 56vw;
+        height: 56vw;
+        top: -18vw;
+        left: -16vw;
+        background: radial-gradient(circle at center, rgba(34, 34, 34, 0.08), rgba(34, 34, 34, 0) 65%);
+        filter: blur(0.5px);
+      }
+
+      body::after {
+        width: 40vw;
+        height: 40vw;
+        right: -12vw;
+        bottom: -12vw;
+        background: radial-gradient(circle at center, rgba(92, 122, 153, 0.12), rgba(92, 122, 153, 0) 68%);
+      }
+
+      .ink-ring {
+        position: absolute;
+        border-radius: 999px;
+        border: 1px solid rgba(34, 34, 34, 0.08);
+        filter: blur(0.2px);
+      }
+
+      .cloud-mark {
+        position: absolute;
+        opacity: 0.18;
+        pointer-events: none;
+      }
+
+      .hero-calligraphy {
+        writing-mode: vertical-rl;
+        text-orientation: upright;
+        letter-spacing: 0.32em;
+      }
+
+      .ink-fade-up {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      .seal-btn {
+        position: relative;
+        border: 1px solid rgba(34, 34, 34, 0.55);
+        background: transparent;
+        color: var(--ink);
+        transition: all 0.45s ease;
+      }
+
+      .seal-btn::after {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: var(--seal);
+        position: absolute;
+        right: 18px;
+        top: 50%;
+        transform: translateY(-50%) scale(0.6);
+        opacity: 0;
+        transition: all 0.45s ease;
+      }
+
+      .seal-btn:hover {
+        background: var(--ink);
+        color: var(--paper);
+        border-color: var(--ink);
+        transform: translateY(-2px);
+      }
+
+      .seal-btn:hover::after {
+        opacity: 1;
+        transform: translateY(-50%) scale(1);
+      }
+
+      .history-card {
+        background: rgba(255, 255, 255, 0.5);
+        backdrop-filter: blur(1.8px);
+        border: 1px solid rgba(34, 34, 34, 0.12);
+      }
+
+      .image-ink {
+        overflow: hidden;
+        position: relative;
+      }
+
+      .image-ink img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: blur(1.6px) saturate(0.88);
+        transform: scale(1.02);
+        transition: transform 0.85s ease, filter 0.85s ease;
+      }
+
+      .image-ink:hover img {
+        filter: blur(0px) saturate(1);
+        transform: scale(1.08);
+      }
+
+      .scroll-panel {
+        min-width: 78vw;
+      }
+
+      .seal-square {
+        width: 56px;
+        height: 56px;
+        background: var(--seal);
+        position: relative;
+        display: grid;
+        place-items: center;
+      }
+
+      .seal-square::before,
+      .seal-square::after {
+        content: "";
+        position: absolute;
+        border: 1px solid rgba(247, 246, 242, 0.85);
+        inset: 6px;
+      }
+
+      .seal-square::after {
+        inset: 12px;
+        opacity: 0.68;
+      }
+
+      .foot-wave {
+        position: absolute;
+        inset: auto 0 0 0;
+        opacity: 0.22;
+        pointer-events: none;
+      }
+
+      @media (min-width: 1024px) {
+        .scroll-panel {
+          min-width: 52vw;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="relative z-10">
+      <section
+        id="hero"
+        class="relative min-h-screen px-7 md:px-14 lg:px-20 flex items-center justify-center"
+      >
+        <div class="ink-ring w-[56vw] h-[56vw] top-[12%] left-[6%]"></div>
+        <div class="ink-ring w-[32vw] h-[32vw] bottom-[12%] right-[9%]"></div>
+
+        <svg class="cloud-mark w-28 h-16 top-24 left-10 md:left-16" viewBox="0 0 220 110">
+          <path
+            d="M20 76c17-24 45-31 69-16 17-21 49-23 67-4 16-9 29-4 42 8"
+            fill="none"
+            stroke="#5C7A99"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+          <path
+            d="M42 94c10-15 29-18 44-7 11-13 31-14 44-2 10-5 19-2 27 5"
+            fill="none"
+            stroke="#5C7A99"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+        </svg>
+
+        <div class="max-w-6xl w-full flex flex-col md:flex-row items-center justify-between gap-12 lg:gap-20">
+          <div class="ink-fade-up">
+            <p class="font-serifCN text-inkSoft tracking-brush text-sm md:text-base mb-7">
+              CHONGQING · RONGCHANG
+            </p>
+            <h1
+              class="hero-calligraphy font-serifCN text-ink leading-[1.35] text-4xl sm:text-5xl lg:text-6xl"
+            >
+              清风入袖 · 荣昌折扇
+            </h1>
+          </div>
+          <div class="max-w-md ink-fade-up">
+            <p class="font-serifCN text-xl md:text-2xl text-inkSoft mb-7 tracking-[0.08em]">
+              一纸轻摇，半拢清风。
+            </p>
+            <p class="text-inkSoft/85 leading-8 text-[15px] md:text-base mb-10">
+              荣昌折扇以竹为骨，以纸为面，集山水之意与匠作之工于方寸之间。开合之间，既是礼仪器物，也是生活诗行。
+            </p>
+            <a
+              href="#history"
+              class="seal-btn inline-flex items-center px-7 py-3 text-sm tracking-[0.18em] uppercase"
+            >
+              进入画卷
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="history" class="relative px-7 md:px-14 lg:px-20 py-24 md:py-36 lg:py-44">
+        <div class="max-w-6xl mx-auto">
+          <div class="mb-14 md:mb-20 ink-fade-up">
+            <p class="text-seal tracking-[0.2em] text-xs md:text-sm mb-4">非遗溯源</p>
+            <h2 class="font-serifCN text-3xl md:text-4xl text-ink mb-4">扇骨有节，风雅有脉</h2>
+            <p class="max-w-2xl text-inkSoft/80 leading-8">
+              荣昌折扇历史悠久，兼具实用与审美。竹韧纸润之间，承接着巴渝风土，也留存了民间手作的慢与静。
+            </p>
+          </div>
+
+          <article class="history-row grid md:grid-cols-2 gap-10 md:gap-16 lg:gap-20 items-center mb-16 md:mb-24">
+            <figure class="history-media image-ink rounded-sm shadow-sm h-[320px] md:h-[420px]">
+              <img
+                src="https://images.unsplash.com/photo-1528716321680-815a8cdb8cbe?auto=format&fit=crop&w=1300&q=80"
+                alt="竹林与水墨意境"
+                loading="lazy"
+              />
+            </figure>
+            <div class="history-card p-8 md:p-10 lg:p-12">
+              <h3 class="font-serifCN text-2xl text-ink mb-5">巴渝风物中的清雅器</h3>
+              <p class="text-inkSoft/85 leading-8 mb-6">
+                早期扇作服务于夏日纳凉与礼仪往来，后逐渐融入书画题咏，成为文人案头与市井生活共享的雅物。
+              </p>
+              <button class="seal-btn px-6 py-3 text-sm tracking-[0.14em]">风物札记</button>
+            </div>
+          </article>
+
+          <article class="history-row grid md:grid-cols-2 gap-10 md:gap-16 lg:gap-20 items-center">
+            <div class="history-card p-8 md:p-10 lg:p-12 order-2 md:order-1">
+              <h3 class="font-serifCN text-2xl text-ink mb-5">一折一合，皆有章法</h3>
+              <p class="text-inkSoft/85 leading-8 mb-6">
+                从选竹分片到糊面描饰，工序层层相扣。每一道折痕都关乎手感与开合寿命，折扇之美，贵在细微处见功夫。
+              </p>
+              <button class="seal-btn px-6 py-3 text-sm tracking-[0.14em]">工艺脉络</button>
+            </div>
+            <figure class="history-media image-ink rounded-sm shadow-sm h-[320px] md:h-[420px] order-1 md:order-2">
+              <img
+                src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=1300&q=80"
+                alt="传统手工与纸扇纹理"
+                loading="lazy"
+              />
+            </figure>
+          </article>
+        </div>
+      </section>
+
+      <section id="craft" class="relative overflow-hidden py-24 md:py-36 lg:py-44">
+        <div class="px-7 md:px-14 lg:px-20 mb-14 md:mb-20">
+          <div class="max-w-6xl mx-auto ink-fade-up">
+            <p class="text-seal tracking-[0.2em] text-xs md:text-sm mb-4">匠心工艺</p>
+            <h2 class="font-serifCN text-3xl md:text-4xl text-ink mb-4">竹骨纸面，四序成扇</h2>
+            <p class="max-w-2xl text-inkSoft/80 leading-8">
+              随滚动展开工艺画卷，感受折扇从原材到器物的层层生成。
+            </p>
+          </div>
+        </div>
+
+        <div class="craft-wrap">
+          <div class="craft-track flex gap-6 md:gap-8 px-7 md:px-14 lg:px-20">
+            <article
+              class="scroll-panel relative history-card p-8 md:p-10 lg:p-12 flex flex-col justify-between min-h-[420px]"
+            >
+              <div>
+                <p class="text-seal text-xs tracking-[0.2em] mb-4">STEP 01</p>
+                <h3 class="font-serifCN text-2xl mb-5">选竹</h3>
+                <p class="leading-8 text-inkSoft/85 max-w-[30ch]">
+                  择年纹细密、韧而不脆之竹。阴干、定性，让扇骨既轻且稳，为后续开合留足弹性。
+                </p>
+              </div>
+              <div class="image-ink mt-10 h-44 rounded-sm">
+                <img
+                  src="https://images.unsplash.com/photo-1473773508845-188df298d2d1?auto=format&fit=crop&w=1200&q=80"
+                  alt="选竹工序"
+                  loading="lazy"
+                />
+              </div>
+            </article>
+
+            <article
+              class="scroll-panel relative history-card p-8 md:p-10 lg:p-12 flex flex-col justify-between min-h-[420px]"
+            >
+              <div>
+                <p class="text-seal text-xs tracking-[0.2em] mb-4">STEP 02</p>
+                <h3 class="font-serifCN text-2xl mb-5">制骨</h3>
+                <p class="leading-8 text-inkSoft/85 max-w-[30ch]">
+                  开片、打磨、钻孔、穿钉。扇骨的厚薄与弧度决定了手感，也决定了开合时的风骨姿态。
+                </p>
+              </div>
+              <div class="image-ink mt-10 h-44 rounded-sm">
+                <img
+                  src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80"
+                  alt="制骨工序"
+                  loading="lazy"
+                />
+              </div>
+            </article>
+
+            <article
+              class="scroll-panel relative history-card p-8 md:p-10 lg:p-12 flex flex-col justify-between min-h-[420px]"
+            >
+              <div>
+                <p class="text-seal text-xs tracking-[0.2em] mb-4">STEP 03</p>
+                <h3 class="font-serifCN text-2xl mb-5">糊面</h3>
+                <p class="leading-8 text-inkSoft/85 max-w-[30ch]">
+                  纸面需薄而韧，贴合时讲究湿度与张力。表面可留素雅纹理，也可题字绘景，让风与墨同居一页。
+                </p>
+              </div>
+              <div class="image-ink mt-10 h-44 rounded-sm">
+                <img
+                  src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=80"
+                  alt="糊面工序"
+                  loading="lazy"
+                />
+              </div>
+            </article>
+
+            <article
+              class="scroll-panel relative history-card p-8 md:p-10 lg:p-12 flex flex-col justify-between min-h-[420px]"
+            >
+              <div>
+                <p class="text-seal text-xs tracking-[0.2em] mb-4">STEP 04</p>
+                <h3 class="font-serifCN text-2xl mb-5">折叠定型</h3>
+                <p class="leading-8 text-inkSoft/85 max-w-[30ch]">
+                  以均匀折距反复开合，校正扇面弧线。最后封边收口，让每一次启闭都流畅如行云。
+                </p>
+              </div>
+              <div class="image-ink mt-10 h-44 rounded-sm">
+                <img
+                  src="https://images.unsplash.com/photo-1454391304352-2bf4678b1a7a?auto=format&fit=crop&w=1200&q=80"
+                  alt="折叠定型工序"
+                  loading="lazy"
+                />
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="relative px-7 md:px-14 lg:px-20 pb-12 md:pb-16 pt-6">
+      <svg class="foot-wave h-16 w-full" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path
+          d="M0,80 C120,40 240,40 360,78 C480,116 600,116 720,78 C840,40 960,40 1080,76 C1140,96 1200,100 1200,100 L1200,120 L0,120 Z"
+          fill="#5C7A99"
+        ></path>
+      </svg>
+      <div class="max-w-6xl mx-auto flex items-center justify-between relative z-10">
+        <p class="text-sm text-inkSoft/70 tracking-[0.08em]">非遗文化单页展示 · 荣昌折扇</p>
+        <a href="#hero" class="flex items-center gap-4 group">
+          <span class="text-sm tracking-[0.08em] text-inkSoft/75 group-hover:text-ink transition-colors">
+            回到页首
+          </span>
+          <span class="seal-square">
+            <span class="text-paper text-xs tracking-[0.2em]">印</span>
+          </span>
+        </a>
+      </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script>
+      gsap.registerPlugin(ScrollTrigger);
+
+      // 开场：墨迹由淡至浓，微微上浮
+      gsap.to(".ink-fade-up", {
+        y: 0,
+        opacity: 1,
+        duration: 1.4,
+        ease: "power2.out",
+        stagger: 0.2
+      });
+
+      // 历史模块错落视差出现
+      gsap.utils.toArray(".history-row").forEach((row, i) => {
+        const media = row.querySelector(".history-media");
+        const card = row.querySelector(".history-card");
+        const direction = i % 2 === 0 ? 1 : -1;
+
+        gsap.from(media, {
+          x: 70 * direction,
+          opacity: 0,
+          duration: 1.1,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: row,
+            start: "top 80%"
+          }
+        });
+
+        gsap.from(card, {
+          x: -55 * direction,
+          opacity: 0,
+          duration: 1.1,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: row,
+            start: "top 83%"
+          }
+        });
+      });
+
+      // 匠心工艺：横向画卷展开
+      const track = document.querySelector(".craft-track");
+      const wrap = document.querySelector(".craft-wrap");
+
+      function createHorizontalScroll() {
+        if (!track || !wrap) return;
+
+        const viewport = window.innerWidth;
+        const scrollLength = Math.max(track.scrollWidth - viewport + 80, 0);
+
+        gsap.to(track, {
+          x: () => -scrollLength,
+          ease: "none",
+          scrollTrigger: {
+            trigger: wrap,
+            start: "top top",
+            end: () => `+=${scrollLength + window.innerHeight * 0.85}`,
+            scrub: 1,
+            pin: true,
+            invalidateOnRefresh: true
+          }
+        });
+      }
+
+      createHorizontalScroll();
+
+      ScrollTrigger.matchMedia({
+        "(max-width: 767px)": function () {
+          gsap.utils.toArray(".scroll-panel").forEach((panel) => {
+            gsap.from(panel, {
+              y: 38,
+              opacity: 0,
+              duration: 0.9,
+              scrollTrigger: {
+                trigger: panel,
+                start: "top 85%"
+              }
+            });
+          });
+        }
+      });
+
+      window.addEventListener("load", () => ScrollTrigger.refresh());
+    </script>
+  </body>
+</html>
